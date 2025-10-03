@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Time tracking dashboard</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+    body{
+    font-family: Rubik;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+    background-color: hsl(226, 43%, 10%);
+    color: white;
+}
+.profile-card{
+    background-color: hsl(246, 80%, 60%);
+    border-radius: 15px;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    height: fit-content;
+}
+.profile-card img{
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+}
+.profile-card text h4{
+    font-size: 18px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+}
+.profile-card text h1{
+    font-size: 40px;
+    font-weight: 300;
+    margin-top: 10px;
+}
+.timeframe-buttons{
+    gap: 10px;
+    margin: 20px 0;
+    justify-content: center;
+    grid-column: 1 / span 1;
+    grid-row: 2 / span 1;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    height: 40%; 
+}
+.timeframe-buttons button{
+    background-color: hsl(226, 43%, 10%);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.activity-cards{
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.activity-card1{
+    background-color: hsl(235, 46%, 20%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    grid-column: 1 / span 1;
+    grid-row: 1 / span 1;
+}
+.activity-card1 .img{
+    width: 50px;
+    height: 50px;
+    background-color: hsl(15, 100%, 70%);
+    border: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
+.activity-card1 .text h3{
+    font-size: 18px;
+    font-weight: 300;
+}
+.activity-card1 .text h1{
+    font-size: 30px;
+    font-weight: 300;
+    margin: 10px 0;
+}
+.activity-card1 .text p{
+    font-size: 14px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+}
+.activity-card2{
+    background-color: hsl(235, 46%, 20%);
+    border-radius: 15px;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.activity-card2 .img{
+    width: 50px;
+    height: 50px;
+    background-color: hsl(195, 74%, 62%);
+    border: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.activity-card2 .text h3{
+    font-size: 18px;
+    font-weight: 300;
+}
+.activity-card2 .text h1{
+    font-size: 30px;
+    font-weight: 300;
+    margin: 10px 0;
+}
+.activity-card2 .text p{
+    font-size: 14px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+}
+
+.activity-card3 {
+    background-color: hsl(235, 46%, 20%);
+    color: white;
+    padding: 20px;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.activity-card3 .img{
+    width: 50px;
+    height: 50px;
+    background-color: hsl(348, 100%, 68%);
+    border: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.activity-card3 .text h3{
+    font-size: 18px;
+    font-weight: 300;
+}
+.activity-card3 .text h1{
+    font-size: 30px;
+    font-weight: 300;
+    margin: 10px 0;
+}
+.activity-card3 .text p{
+    font-size: 14px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+} 
+.activity-card4{
+    background-color: hsl(235, 46%, 20%);
+    border-radius: 15px;
+    color: white;
+    padding: 20px;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+} 
+.activity-card4 .img{
+    width: 50px;
+    height: 50px;
+    background-color: hsl(145, 58%, 55%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.activity-card4 .text h3{
+    font-size: 18px;
+    font-weight: 300;
+}
+.activity-card4 .text h1{
+    font-size: 30px;
+    font-weight: 300;
+    margin: 10px 0;
+}
+.activity-card4 .text p{
+    font-size: 14px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+}
+.activity-card5 {
+    background-color: hsl(235, 46%, 20%);
+    border-radius: 15px;
+    color: white;
+    padding: 20px;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+} 
+.activity-card5 .img{
+    box-sizing: border-box;
+    width: 50PX;
+    height: auto;
+    background-color: hsl(264, 64%, 52%);
+    border: 50%;;
+    justify-content: center;
+    align-items: center;
+}
+.activity-card5 .text h3{
+    font-size: 18px;
+    font-weight: 300;
+}
+.activity-card5 .text h1{
+    font-size: 30px;
+    font-weight: 300;
+    margin: 10px 0;
+}
+.activity-card5 .text p{
+    font-size: 14px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+}
+.activity-card6{
+    background-color: hsl(235, 46%, 20%);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.activity-card6 .img{
+    width: 50px;
+    height: 50PX;
+    background-color: hsl(43, 84%, 65%);
+}
+.activity-card6 .text h3{
+    font-size: 18px;
+    font-weight: 300;
+}
+.activity-card6 .text h1{
+    font-size: 30px;
+    font-weight: 300;
+    
+}
+.activity-card6 .text p{
+    font-size: 14px;
+    font-weight: 300;
+    color: hsl(236, 100%, 87%);
+}
+.container{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    gap: 20px;
+    grid-gap: 20px;
+    grid-template-columns: repeat(8 1fr);
+    grid-auto-flow: column;
+    justify-content: start;
+}
+
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+      <div class="profile-card">
+        <div class="profile-card img">
+          <img src="./images/image-jeremy.png" alt="Jeremy Robson">
+        </div>
+        <div class="profile-card text">
+          <h4>Report for</h4>
+          <h1>Jeremy Robson</h1>
+        </div>
+      </div>
+      <div class="timeframe-buttons">
+        <button>Daily</button>
+        <button>Weekly</button>
+        <button>Monthly</button>
+      </div>
+    <div class="activity-cards">
+        <div class="activity-cards grid">
+          <div class="activity-card1">
+            <div class="img">
+            <img src="./images/icon-work.svg" alt="Work Icon">
+          </div>
+          <div class="text">
+            <h3>Work  ...</h3>
+            <h1>32hrs</h1>
+            <p>Last Week - 36hrs</p>
+          </div>
+        </div>
+        <div class="activity-card2">
+          <div class="img">
+            <img src="./images/icon-play.svg" alt="Play Icon">
+          </div>
+          <div class="text">
+            <h3>Play</h3>
+            <h1>10hrs</h1>
+            <p>Last Week - 8hrs</p>
+          </div>
+        </div>
+        <div class="activity-card3">
+          <div class="img">
+            <img src="./images/icon-study.svg" alt="Study Icon">
+          </div>
+          <div class="text">
+            <h3>Study ...</h3>
+            <h1>4hrs</h1>
+            <p>Last Week - 7hrs</p>
+          </div>
+        </div>
+        <div class="activity-card4">
+          <div class="img">
+            <img src="./images/icon-exercise.svg" alt="Exercise Icon">
+          </div>
+          <div class="text">
+            <h3>Exercise ...</h3>
+            <h1>4hrs</h1>
+            <p>Last Week - 5hrs</p>
+          </div>
+        </div>
+        <div class="activity-card5">
+          <div class="img">
+            <img src="./images/icon-social.svg" alt="Social Icon">
+          </div>
+          <div class="text">
+            <h3>Social ...</h3>
+            <h1>5hrs</h1>
+            <p>Last Week - 10hrs</p>
+          </div>
+        </div>
+        <div class="activity-card6">
+          <div class="img">
+            <img src="./images/icon-self-care.svg" alt="Self Care Icon">
+          </div>
+          <div class="text">
+            <h1>Self Care ...</h1>
+            <h1>2hrs</h1>
+            <p>Last Week - 2hrs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Your Name Here</a>.
+    </div>
+  </div>
+</body>
+</html>
